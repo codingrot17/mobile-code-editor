@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Mobile Code Editor</title>
+
+        <!-- PWA Manifest -->
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#007acc" />
+
+        <!-- iOS specific -->
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+            name="apple-mobile-web-app-status-bar-style"
+            content="black-translucent"
+        />
+        <meta name="apple-mobile-web-app-title" content="CodeEdit" />
+        <link rel="apple-touch-icon" href="/icon-192.png" />
+
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="/icon-192.png" />
+    </head>
+    <body>
+        Header with file tabs
+        <header id="header">
+            <div id="tabs-container"></div>
+            <div id="header-actions">
+                <button id="new-file-btn" title="New File">+</button>
+                <button id="download-btn" title="Download Current File">
+                    ⬇
+                </button>
+                <button id="delete-btn" title="Delete Current File">🗑</button>
+            </div>
+        </header>
+
+        <!-- Split View Container -->
+        <div id="split-container">
+            <!-- Editor Pane -->
+            <div id="editor-pane">
+                <div id="editor-container"></div>
+            </div>
+
+            <!-- Resizer Handle -->
+            <div id="resizer"></div>
+
+            <!-- Preview Pane -->
+            <div id="preview-pane">
+                <div id="preview-header">
+                    <span id="preview-title">Preview</span>
+                    <div id="preview-actions">
+                        <button id="refresh-preview" title="Refresh">🔄</button>
+                        <button id="toggle-preview" title="Toggle Preview">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                <iframe id="preview-frame" sandbox="allow-scripts"></iframe>
+                <div id="console-output">
+                    <div id="console-header">
+                        <span>Console</span>
+                        <button id="clear-console">Clear</button>
+                    </div>
+                    <div id="console-logs"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Keyboard Toolbar -->
+        <div id="mobile-toolbar">
+            <button class="toolbar-btn" data-insert="(">(</button>
+            <button class="toolbar-btn" data-insert=")">)</button>
+            <button class="toolbar-btn" data-insert="{">{</button>
+            <button class="toolbar-btn" data-insert="}">}</button>
+            <button class="toolbar-btn" data-insert="[">[</button>
+            <button class="toolbar-btn" data-insert="]">]</button>
+            <button class="toolbar-btn" data-insert=";">;</button>
+            <button class="toolbar-btn" data-insert=":">:</button>
+            <button class="toolbar-btn" data-insert="Tab">Tab</button>
+        </div>
+
+        <script type="module" src="/main.js"></script>
+    </body>
+</html>

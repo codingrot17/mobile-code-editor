@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <title>Icon Generator</title>
+    </head>
+    <body>
+        <canvas id="canvas"></canvas>
+        <script>
+            const sizes = [192, 512];
+
+            sizes.forEach(size => {
+                const canvas = document.createElement("canvas");
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext("2d");
+
+                // Background
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, "#007acc");
+                gradient.addColorStop(1, "#005a9e");
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, size, size);
+
+                // Code symbol: </>
+                ctx.fillStyle = "#ffffff";
+                ctx.font = `bold ${size * 0.4}px monospace`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("</>", size / 2, size / 2);
+
+                // Download
+                canvas.toBlob(blob => {
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = `icon-${size}.png`;
+                    a.click();
+                    URL.revokeObjectURL(url);
+                });
+            });
+
+            alert("Icons generated! Check your downloads folder.");
+        </script>
+    </body>
+</html>

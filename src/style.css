@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header & Tabs */
+#header {
+    background: #252526;
+    border-bottom: 1px solid #3e3e42;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    height: 40px;
+    overflow-x: auto;
+    flex-shrink: 0;
+}
+
+#tabs-container {
+    display: flex;
+    gap: 2px;
+    flex: 1;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+#tabs-container::-webkit-scrollbar {
+    display: none;
+}
+
+.tab {
+    padding: 8px 16px;
+    background: #2d2d30;
+    border: none;
+    color: #969696;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 13px;
+    border-top: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.tab.active {
+    background: #1e1e1e;
+    color: #ffffff;
+    border-top-color: #007acc;
+}
+
+.tab:hover {
+    background: #2a2d2e;
+}
+
+#new-file-btn {
+    background: none;
+    border: none;
+    color: #cccccc;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 12px;
+    margin-left: 8px;
+}
+
+#new-file-btn:hover {
+    color: #ffffff;
+}
+
+#header-actions {
+    display: flex;
+    gap: 4px;
+    margin-left: 8px;
+}
+
+#download-btn,
+#delete-btn {
+    background: none;
+    border: none;
+    color: #cccccc;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 10px;
+    transition: color 0.2s;
+}
+
+#download-btn:hover {
+    color: #4ec9b0;
+}
+
+#delete-btn:hover {
+    color: #f48771;
+}
+
+.tab {
+    position: relative;
+    padding: 8px 16px;
+    background: #2d2d30;
+    border: none;
+    color: #969696;
+    cursor: pointer;
+    white-space: nowrap;
+    font-size: 13px;
+    border-top: 2px solid transparent;
+    transition: all 0.2s;
+    user-select: none; /* Prevent text selection on double-click */
+}
+
+.tab.editing {
+    padding: 6px 8px;
+}
+
+.tab input {
+    background: #3c3c3c;
+    border: 1px solid #007acc;
+    color: #ffffff;
+    padding: 2px 6px;
+    font-size: 13px;
+    outline: none;
+    border-radius: 2px;
+    font-family: inherit;
+}
+
+/* Editor */
+#editor-container {
+    flex: 1;
+    overflow: hidden;
+}
+
+/* Mobile Toolbar */
+#mobile-toolbar {
+    background: #252526;
+    border-top: 1px solid #3e3e42;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 4px;
+    flex-shrink: 0;
+    overflow-x: auto;
+}
+
+.toolbar-btn {
+    background: #3e3e42;
+    border: none;
+    color: #cccccc;
+    padding: 10px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: "Courier New", monospace;
+    min-width: 44px;
+    transition: background 0.2s;
+}
+
+.toolbar-btn:active {
+    background: #007acc;
+    color: #ffffff;
+}
+
+/* Mobile optimizations */
+@media (min-width: 768px) {
+    #mobile-toolbar {
+        display: none;
+    }
+}
